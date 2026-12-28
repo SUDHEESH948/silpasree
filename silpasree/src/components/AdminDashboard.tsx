@@ -16,6 +16,8 @@ import {
   Eye,
   EyeOff,
   Trash2,
+  Menu,
+  X,
 } from "lucide-react";
 import { PROJECT_CATEGORIES } from "@backend/lib/constants";
 import { AdminImageField } from "@/components/AdminImageField";
@@ -45,6 +47,7 @@ export function AdminDashboard() {
   const [loginPassword, setLoginPassword] = useState("");
   const [loginError, setLoginError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabKey>("dashboard");
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
   // Dashboard state
@@ -412,12 +415,26 @@ export function AdminDashboard() {
   return (
     <div className="admin-shell">
       <aside className="admin-sidebar">
-        <img
-          src="/logo.png"
-          alt="Silpasree"
-          style={{ height: 48, width: "auto", alignSelf: "flex-start" }}
-        />
-        <nav className="admin-nav" aria-label="Admin navigation">
+        <div className="admin-sidebar-top">
+          <img
+            src="/logo.png"
+            alt="Silpasree"
+            style={{ height: 44, width: "auto" }}
+          />
+          <button
+            type="button"
+            className="admin-menu-toggle"
+            aria-label={mobileNavOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileNavOpen}
+            onClick={() => setMobileNavOpen((prev) => !prev)}
+          >
+            {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+        <nav
+          className={mobileNavOpen ? "admin-nav open" : "admin-nav"}
+          aria-label="Admin navigation"
+        >
           {sidebarItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -428,13 +445,20 @@ export function AdminDashboard() {
                 onClick={() => {
                   setNotice(null);
                   setActiveTab(item.key);
+                  setMobileNavOpen(false);
                 }}
               >
                 <Icon size={16} /> {item.label}
               </button>
             );
           })}
-          <button type="button" onClick={handleLogout}>
+          <button
+            type="button"
+            onClick={() => {
+              setMobileNavOpen(false);
+              handleLogout();
+            }}
+          >
             <LogOut size={16} /> Logout
           </button>
         </nav>
