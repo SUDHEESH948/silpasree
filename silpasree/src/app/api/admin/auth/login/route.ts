@@ -79,10 +79,18 @@ export async function POST(request: NextRequest) {
     });
 
     return response;
-  } catch {
+  } catch (err) {
+    const message =
+      err instanceof Error ? err.message : "Unable to process login.";
+    const isDbError =
+      /mongo|connect|ECONNREFUSED|timeout|ENOTFOUND|auth/i.test(message);
     return NextResponse.json(
-      { error: "Unable to process login." },
-      { status: 400 }
+      {
+        error: isDbError
+          ? `Database connection error: ${message}`
+          : "Unable to process login.",
+      },
+      { status: isDbError ? 503 : 400 }
     );
   }
 }
