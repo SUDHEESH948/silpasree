@@ -171,8 +171,28 @@ export function AdminDashboard() {
   }
 
   useEffect(() => {
-    if (user) loadTabData(activeTab);
-  }, [user, activeTab]);
+    if (!user) return;
+    loadTabData(activeTab);
+
+    // Auto-refresh read/list views every 15s (skip while editing forms/modals)
+    const isListTab =
+      activeTab === "dashboard" ||
+      activeTab === "services" ||
+      activeTab === "projects" ||
+      activeTab === "testimonials" ||
+      activeTab === "gallery";
+    if (!isListTab || showServiceForm || showProjectForm || showGalleryForm) {
+      return;
+    }
+
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        loadTabData(activeTab);
+      }
+    }, 15000);
+
+    return () => clearInterval(timer);
+  }, [user, activeTab, showServiceForm, showProjectForm, showGalleryForm]);
 
   async function handleLogin(e: FormEvent) {
     e.preventDefault();

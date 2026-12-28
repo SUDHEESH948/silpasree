@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { ArrowUpRight, Star, MapPin, Phone, Mail } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { AutoRefresh } from "@/components/AutoRefresh";
 
 interface ServiceDTO {
   _id: string;
@@ -97,6 +98,7 @@ export function HomeClient({
 
   return (
     <main id="top">
+      <AutoRefresh />
       <SiteHeader activePath="/" variant="hero" />
 
       {/* 1 & 2. Hero with Traditional Kerala Photography Slideshow (2s interval) & Headline */}

@@ -3,6 +3,7 @@
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { AutoRefresh } from "@/components/AutoRefresh";
 
 interface SettingsDTO {
   companyName: string;
@@ -31,6 +32,7 @@ export function ContactClient({
 
   return (
     <main className="subpage" id="top">
+      <AutoRefresh />
       <SiteHeader activePath="/contact" />
 
       {/* 1. Contact Hero */}

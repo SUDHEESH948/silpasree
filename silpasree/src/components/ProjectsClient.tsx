@@ -11,6 +11,7 @@ import {
   Compass,
 } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { AutoRefresh } from "@/components/AutoRefresh";
 
 export interface ProjectDTO {
   _id: string;
@@ -81,6 +82,7 @@ export function ProjectsClient({
 
   return (
     <main className="subpage" id="top">
+      <AutoRefresh />
       <SiteHeader activePath="/projects" />
       <section className="sub-hero">
         <p className="eyebrow light">

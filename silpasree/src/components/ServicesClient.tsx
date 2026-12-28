@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, ChevronDown, ChevronUp, Check } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { AutoRefresh } from "@/components/AutoRefresh";
 
 export interface ServiceItemDTO {
   _id: string;
@@ -32,6 +33,7 @@ export function ServicesClient({ services }: { services: ServiceItemDTO[] }) {
 
   return (
     <main className="subpage" id="top">
+      <AutoRefresh />
       <SiteHeader activePath="/services" />
       <section className="sub-hero">
         <p className="eyebrow light">

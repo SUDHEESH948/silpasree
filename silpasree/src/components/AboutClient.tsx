@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight, ShieldCheck, Compass, Award, Users } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { AutoRefresh } from "@/components/AutoRefresh";
 
 interface AboutContentDTO {
   eyebrow: string;
@@ -19,6 +20,7 @@ interface AboutContentDTO {
 export function AboutClient({ content }: { content: AboutContentDTO }) {
   return (
     <main className="subpage" id="top">
+      <AutoRefresh />
       <SiteHeader activePath="/about" />
 
       {/* 1. About Hero Banner */}
