@@ -13,6 +13,15 @@ let seedPromise: Promise<void> | null = null;
 async function runSeed() {
   await connectDB();
 
+  // Fast-path: if already seeded in MongoDB, skip all remaining seed queries
+  const [hasSettings, hasAdmin] = await Promise.all([
+    SiteSettings.exists({ key: "main" }),
+    AdminUser.exists({}),
+  ]);
+  if (hasSettings && hasAdmin) {
+    return;
+  }
+
   const adminEmail = (
     process.env.DEFAULT_ADMIN_EMAIL || "admin@silpasree.com"
   ).toLowerCase();
