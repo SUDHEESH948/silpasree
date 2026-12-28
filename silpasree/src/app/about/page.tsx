@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ensureSeeded } from "@backend/lib/seed";
+import { ensureSeeded, FALLBACK_ABOUT_CONTENT } from "@backend/lib/seed";
 import { WebsiteContent } from "@backend/models/WebsiteContent";
 import { AboutClient } from "@/components/AboutClient";
 
@@ -13,11 +13,19 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  await ensureSeeded();
-  const doc = await WebsiteContent.findOne({
-    sectionKey: "about",
-    published: true,
-  }).lean();
+  try {
+    await ensureSeeded();
+    const doc = await WebsiteContent.findOne({
+      sectionKey: "about",
+      published: true,
+    }).lean();
 
-  return <AboutClient content={JSON.parse(JSON.stringify(doc?.data ?? {}))} />;
+    return (
+      <AboutClient
+        content={JSON.parse(JSON.stringify(doc?.data ?? FALLBACK_ABOUT_CONTENT))}
+      />
+    );
+  } catch {
+    return <AboutClient content={FALLBACK_ABOUT_CONTENT} />;
+  }
 }

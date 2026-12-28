@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ensureSeeded } from "@backend/lib/seed";
+import { ensureSeeded, FALLBACK_SETTINGS } from "@backend/lib/seed";
 import { SiteSettings } from "@backend/models/SiteSettings";
 import { ContactClient } from "@/components/ContactClient";
 
@@ -17,33 +17,23 @@ export default async function ContactPage({
 }: {
   searchParams: Promise<{ service?: string }>;
 }) {
-  await ensureSeeded();
-  const [settings, resolvedParams] = await Promise.all([
-    SiteSettings.findOne({ key: "main" }).lean(),
-    searchParams,
-  ]);
+  const resolvedParams = await searchParams;
+  try {
+    await ensureSeeded();
+    const settings = await SiteSettings.findOne({ key: "main" }).lean();
 
-  return (
-    <ContactClient
-      prefilledService={resolvedParams.service || ""}
-      settings={JSON.parse(
-        JSON.stringify(
-          settings ?? {
-            companyName: "Silpasree Engineers and Constructions",
-            addressLines: [
-              "Silpasree Engineers and Constructions",
-              "Meenangadi Post",
-              "Wayanad, Kerala, India",
-            ],
-            phone: "+91 [Phone Number to be Updated]",
-            whatsappNumber: "919000000000",
-            email: "info@silpasreeconstructions.com",
-            workingHours: "Monday – Saturday: 9:00 AM – 6:00 PM",
-            googleMapsEmbedUrl:
-              "https://www.google.com/maps?q=Meenangadi,Wayanad,Kerala&output=embed",
-          }
-        )
-      )}
-    />
-  );
+    return (
+      <ContactClient
+        prefilledService={resolvedParams.service || ""}
+        settings={JSON.parse(JSON.stringify(settings ?? FALLBACK_SETTINGS))}
+      />
+    );
+  } catch {
+    return (
+      <ContactClient
+        prefilledService={resolvedParams.service || ""}
+        settings={FALLBACK_SETTINGS}
+      />
+    );
+  }
 }

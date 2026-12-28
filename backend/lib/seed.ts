@@ -524,3 +524,144 @@ export async function ensureSeeded(): Promise<void> {
   }
   return seedPromise;
 }
+
+export const FALLBACK_SETTINGS = {
+  companyName: "Silpasree Engineers and Constructions",
+  tagline: "Building Dreams. Preserving Traditions. Creating Legacies.",
+  establishedYear: 1985,
+  addressLines: [
+    "Silpasree Engineers and Constructions",
+    "Meenangadi Post",
+    "Wayanad, Kerala, India",
+  ],
+  phone: "+91 [Phone Number to be Updated]",
+  whatsappNumber: "919000000000",
+  email: "info@silpasreeconstructions.com",
+  workingHours: "Monday – Saturday: 9:00 AM – 6:00 PM",
+  googleMapsEmbedUrl:
+    "https://www.google.com/maps?q=Meenangadi,Wayanad,Kerala&output=embed",
+  instagramUrl:
+    "https://www.instagram.com/p/DeMIDyrn_10/?cnvx=MW83OGhhbnpxcjNrNQ==",
+};
+
+export const FALLBACK_HOME_CONTENT = {
+  heroEyebrow: "WAYANAD · KERALA · EST. 1985",
+  heroHeadline: "Building Dreams. Preserving Traditions. Creating Legacies.",
+  heroSubcopy:
+    "Timeless homes and meaningful spaces in Wayanad, shaped by traditional Kerala architectural wisdom and modern engineering excellence.",
+  heroImage: "/images/intro-interior.jpg",
+  heroImages: ["/images/intro-interior.jpg", "/image1.png", "/image2.png"],
+  introEyebrow: "A LEGACY OF CRAFT",
+  introTitle: "Four decades of building trust.",
+  introParagraph1:
+    "Established in 1985, Silpasree Engineers and Constructions is a trusted construction company based in Meenangadi, Wayanad, Kerala, with a rich legacy of delivering quality construction and architectural solutions.",
+  introParagraph2:
+    "We specialize in designing and constructing residential and commercial buildings, with particular expertise in traditional Kerala architecture, Nalukettu homes, and contemporary residences—offering comprehensive solutions under one roof.",
+  introImage: "/image2.png",
+  stats: [
+    { value: "1985", label: "Established in Wayanad" },
+    { value: "40+", label: "Years of Experience" },
+    { value: "Tradition", label: "Rooted in Kerala Wisdom" },
+    { value: "One Roof", label: "Design Through Construction" },
+  ],
+  specializations: [
+    {
+      num: "01",
+      title: "Traditional Kerala Architecture",
+      desc: "Sloped clay-tiled roofs, laterite masonry, and climate-adapted verandahs.",
+      image: "/image1.png",
+    },
+    {
+      num: "02",
+      title: "Nalukettu & Tharavadu Homes",
+      desc: "Courtyard-centred living shaped by enduring Kerala architectural wisdom.",
+      image: "/image2.png",
+    },
+    {
+      num: "03",
+      title: "Contemporary Residences",
+      desc: "Modern comfort, considered detailing, and lasting structural integrity.",
+      image:
+        "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=85",
+    },
+    {
+      num: "04",
+      title: "Commercial Buildings",
+      desc: "Purposeful, durable commercial spaces engineered for long-term value.",
+      image:
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85",
+    },
+  ],
+  processSteps: [
+    {
+      step: "01",
+      title: "Listening & Site Study",
+      desc: "Understanding your family’s dreams, budget, lifestyle, and Wayanad plot terrain.",
+    },
+    {
+      step: "02",
+      title: "Architectural Design",
+      desc: "Crafting Vastu-conscious plans, elevations, and traditional or contemporary concepts.",
+    },
+    {
+      step: "03",
+      title: "Structural Engineering",
+      desc: "Soil-aware foundations, RCC calculations, and rigorous safety detailing.",
+    },
+    {
+      step: "04",
+      title: "Crafted Construction",
+      desc: "Skilled execution, quality materials, transparent updates, and lasting handover.",
+    },
+  ],
+  whyChoose: [
+    "Established construction expertise since 1985",
+    "Traditional Kerala & Nalukettu architectural knowledge",
+    "Experienced traditional architects & structural engineers",
+    "Comprehensive solutions under one roof",
+    "Quality workmanship & seasoned timber craft",
+    "Responsible resource management",
+    "Transparent communication at every stage",
+    "Relationships built to last across generations",
+  ],
+};
+
+export const FALLBACK_ABOUT_CONTENT = {
+  eyebrow: "ABOUT SILPASREE · MEENANGADI, WAYANAD, KERALA",
+  headline: "Building Dreams. Preserving Traditions. Creating Legacies.",
+  subheadline:
+    "Silpasree Engineers and Constructions – Where Tradition Meets Engineering Excellence.",
+  paragraphs: [
+    "Established in 1985, Silpasree Engineers and Constructions is a trusted construction company based in Wayanad, Kerala, with a rich legacy of delivering quality construction and architectural solutions.",
+    "With decades of experience in the construction industry, we specialize in designing and constructing residential and commercial buildings, with particular expertise in traditional Kerala architecture, Nalukettu homes, and contemporary residences.",
+    "Our strength lies in combining traditional architectural wisdom with modern engineering standards. Backed by experienced professionals, including traditional architects and structural engineers, we transform our clients’ ideas into thoughtfully designed, structurally sound, and aesthetically beautiful spaces.",
+    "At Silpasree, we believe that building a home is more than a construction project. It is about understanding dreams, respecting individual preferences, managing resources responsibly, and creating spaces that bring happiness to generations.",
+    "From initial planning and architectural design to structural engineering and complete construction, we offer comprehensive solutions under one roof.",
+  ],
+  vision:
+    "To create thoughtful, enduring homes and spaces that honour Kerala’s architectural heritage and bring happiness to generations.",
+  mission:
+    "To combine traditional architectural wisdom with modern structural engineering standards, delivering quality construction with transparency and care.",
+  philosophy:
+    "A home is more than a structure—it is a legacy shaped by listening carefully, respecting individual preferences, and managing resources responsibly.",
+  values: [
+    "Quality workmanship",
+    "Transparent communication",
+    "Engineering excellence",
+    "Lasting relationships",
+  ],
+  teamHighlights: [
+    {
+      title: "Traditional Architects",
+      desc: "Specialists in Kerala vernacular proportions, Nalukettu courtyards, and timber roof geometry.",
+    },
+    {
+      title: "Structural Engineers",
+      desc: "Qualified engineers ensuring every foundation, beam, and slab meets modern safety standards.",
+    },
+    {
+      title: "Master Artisans",
+      desc: "Skilled carpenters and masons preserving authentic Kerala woodwork and laterite craft.",
+    },
+  ],
+};

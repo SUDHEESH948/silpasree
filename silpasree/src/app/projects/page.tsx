@@ -13,15 +13,24 @@ export const metadata: Metadata = {
 };
 
 export default async function ProjectsPage() {
-  await ensureSeeded();
-  const projects = await Project.find({ published: true })
-    .sort({ displayOrder: 1, createdAt: -1 })
-    .lean();
+  try {
+    await ensureSeeded();
+    const projects = await Project.find({ published: true })
+      .sort({ displayOrder: 1, createdAt: -1 })
+      .lean();
 
-  return (
-    <ProjectsClient
-      initialProjects={JSON.parse(JSON.stringify(projects))}
-      categories={["All Projects", ...PROJECT_CATEGORIES]}
-    />
-  );
+    return (
+      <ProjectsClient
+        initialProjects={JSON.parse(JSON.stringify(projects))}
+        categories={["All Projects", ...PROJECT_CATEGORIES]}
+      />
+    );
+  } catch {
+    return (
+      <ProjectsClient
+        initialProjects={[]}
+        categories={["All Projects", ...PROJECT_CATEGORIES]}
+      />
+    );
+  }
 }

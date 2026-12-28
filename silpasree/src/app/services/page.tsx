@@ -13,10 +13,14 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage() {
-  await ensureSeeded();
-  const services = await Service.find({ published: true })
-    .sort({ displayOrder: 1, createdAt: 1 })
-    .lean();
+  try {
+    await ensureSeeded();
+    const services = await Service.find({ published: true })
+      .sort({ displayOrder: 1, createdAt: 1 })
+      .lean();
 
-  return <ServicesClient services={JSON.parse(JSON.stringify(services))} />;
+    return <ServicesClient services={JSON.parse(JSON.stringify(services))} />;
+  } catch {
+    return <ServicesClient services={[]} />;
+  }
 }
