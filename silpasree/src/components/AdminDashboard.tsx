@@ -722,7 +722,8 @@ export function AdminDashboard() {
                       <td>{s.displayOrder}</td>
                       <td>{s.title}</td>
                       <td>{s.published ? "Published" : "Draft"}</td>
-                      <td className="admin-actions">
+                      <td>
+                        <div className="admin-actions">
                         <button
                           type="button"
                           className="btn-sm action-btn"
@@ -793,6 +794,7 @@ export function AdminDashboard() {
                           <Trash2 size={14} />
                           <span className="action-label">Delete</span>
                         </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -991,7 +993,8 @@ export function AdminDashboard() {
                       <td>{p.category}</td>
                       <td>{p.status}</td>
                       <td>{p.published ? "Published" : "Draft"}</td>
-                      <td className="admin-actions">
+                      <td>
+                        <div className="admin-actions">
                         <button
                           type="button"
                           className="btn-sm action-btn"
@@ -1061,6 +1064,7 @@ export function AdminDashboard() {
                           <Trash2 size={14} />
                           <span className="action-label">Delete</span>
                         </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -1350,7 +1354,8 @@ export function AdminDashboard() {
                       <td>{t.clientName}</td>
                       <td>{t.quote}</td>
                       <td>{t.published ? "Published" : "Hidden"}</td>
-                      <td className="admin-actions">
+                      <td>
+                        <div className="admin-actions">
                         <button
                           type="button"
                           className="btn-sm gold action-btn"
@@ -1390,6 +1395,7 @@ export function AdminDashboard() {
                           <Trash2 size={14} />
                           <span className="action-label">Delete</span>
                         </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
